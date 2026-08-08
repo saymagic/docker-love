@@ -1,58 +1,87 @@
-<!DOCTYPE html> 
-<html> 
-  <head> 
-    <meta http-equiv="Content-type" content="text/html; charset=utf-8"> 
-    <meta http-equiv="X-UA-Compatible" content="IE=8"> 
-    <title>Ever Since the Day We Meet</title> 
-    <link rel="stylesheet" href="static/css/style.css" media="all"> 
-    <script src="static/js/jquery-1.9.1.min.js" type="text/javascript"></script>
-    <script src="static/js/rainyday.js" type="text/javascript"></script>  
-    <script src="static/js/script.js" type="text/javascript"></script> 
-    <script type="text/javascript">
-        document.ready = function() {
-            //$(window).resize();
-            updateNumbers();
-            window.onload = function(){
-              var engine = new RainyDay('canvas','background', window.innerWidth, window.innerHeight);
-              engine.gravity = engine.GRAVITY_NON_LINEAR;
-              engine.trail = engine.TRAIL_DROPS;
-              engine.VARIABLE_GRAVITY_ANGLE = Math.PI / 8;
-              engine.rain([
-                engine.preset(0, 2, 0.5),
-                engine.preset(4, 4, 1)
-              ], 50);
-            }
-        };
-    </script>
-    <style type="text/css">
-        body { overflow: hidden; }
-        #canvas { position: absolute; top: 0px; left: 0px; }
-        img{display: none;}
-    </style>
- 
-  </head> 
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#062f3a">
+    <meta name="description" content="记录我们相爱的日子，也记录小朋友慢慢长大的每一天。">
+    <title>从我们，到我们仨</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/rainyday.js" defer></script>
+    <script src="static/js/script.js" defer></script>
+  </head>
   <body>
-    <img id="background" src="static/img/bg.jpg"/> 
-    
-    <div class="container">
-      <div class="say">
-        Since 2013-05-20,We have loved for
+    <div class="visual-layer" aria-hidden="true">
+      <img id="background" src="static/img/bg.jpg" alt="">
+      <div id="cholder">
+        <canvas id="canvas"></canvas>
       </div>
-      <div class="days">
-        <span class="days-number">1314</span>
-        <span class="days-label">days</span>
-      </div>
-      <div class="seconds">
-        00:00:00
-      </div>
-      <div class="say">
-        No rain no rainbow.
-      </div>
+      <div class="color-wash"></div>
+      <div class="soft-light soft-light-one"></div>
+      <div class="soft-light soft-light-two"></div>
+      <div class="grain"></div>
     </div>
 
-    <div id="cholder">
-      <canvas id="canvas"></canvas>
-    </div>
-    <a  title="About Ever Since the Day We Met" href="http://blog.saymagic.cn" target="_blank">-</a>
-  </body> 
+    <main class="story-shell">
+      <div class="story">
+        <header class="intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> OUR LITTLE UNIVERSE</p>
+          <h1>从我们，<br><em>到我们仨。</em></h1>
+          <p class="subtitle">爱在时间里生长，也在期待里慢慢有了形状。</p>
+        </header>
+
+        <section class="counter-grid" aria-label="我们的时间">
+          <article class="counter-card love-card">
+            <div class="card-heading">
+              <span class="card-icon" aria-hidden="true">♡</span>
+              <div>
+                <p class="card-kicker">TOGETHER</p>
+                <h2>我们相爱</h2>
+              </div>
+            </div>
+
+            <div class="love-number">
+              <strong id="love-days">—</strong>
+              <span>天</span>
+            </div>
+            <p id="love-clock" class="live-detail">00 小时 00 分 00 秒</p>
+            <div class="card-footer">
+              <span>始于</span>
+              <time datetime="2013-05-20">2013.05.20</time>
+            </div>
+          </article>
+
+          <article class="counter-card baby-card">
+            <div class="card-heading">
+              <span class="card-icon baby-icon" aria-hidden="true">✦</span>
+              <div>
+                <p class="card-kicker">GROWING</p>
+                <h2>小小的你</h2>
+              </div>
+            </div>
+
+            <div class="pregnancy-number" aria-live="polite">
+              <strong id="pregnancy-weeks">—</strong>
+              <span>周</span>
+              <strong id="pregnancy-days">—</strong>
+              <span>天</span>
+            </div>
+            <div class="progress-track" aria-label="孕期进度">
+              <span id="pregnancy-progress"></span>
+            </div>
+            <div class="baby-meta">
+              <span id="days-until-due">距离相见还有 — 天</span>
+              <time datetime="2026-11-30">预计 2026.11.30</time>
+            </div>
+          </article>
+        </section>
+
+        <footer class="closing">
+          <span aria-hidden="true">♥</span>
+          <p>所有等待，都在慢慢变成相见。</p>
+          <a href="https://blog.saymagic.cn" target="_blank" rel="noopener">SAYMAGIC</a>
+        </footer>
+      </div>
+    </main>
+  </body>
 </html>
